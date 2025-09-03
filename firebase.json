@@ -1,0 +1,15 @@
+{
+  "hosting": {
+    "public": "./dist/ssr_test_v17_final/browser",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "rewrites": [
+      {
+        "source": "**",
+        "function": "ssr"
+      }
+    ]
+  },
+  "functions": {
+    "source": "functions"
+  }
+}

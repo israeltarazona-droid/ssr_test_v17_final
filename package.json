@@ -7,7 +7,11 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:ssr_test_v17_final": "node dist/ssr_test_v17_final/server/server.mjs"
+    "dev:ssr": "ng run ssr_test_v17_final:serve-ssr",
+    "serve:ssr": "node dist/ssr_test_v17_final/server/server.mjs",
+    "copy:ssr:server": "cpy ./dist/ssr_test_v17_final/server/**/* ./functions/dist/ssr_test_v17_final/server --parents",
+    "copy:ssr:browser": "cpy ./dist/ssr_test_v17_final/browser/**/* ./functions/dist/ssr_test_v17_final/browser --parents",
+    "build:firebase:ssr": "npm run build && npm run copy:ssr:server && npm run copy:ssr:browser"
   },
   "private": true,
   "dependencies": {
